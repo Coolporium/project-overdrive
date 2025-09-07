@@ -71,6 +71,11 @@ class BaseCRUD:
             data['created_at'] = datetime.utcnow()
         if 'updated_at' not in data:
             data['updated_at'] = datetime.utcnow()
+        
+        # Ensure we have an id field
+        if 'id' not in data:
+            import uuid
+            data['id'] = str(uuid.uuid4())
             
         result = await self.collection.insert_one(data)
         data['_id'] = str(result.inserted_id)
