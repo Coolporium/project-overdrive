@@ -2,10 +2,10 @@ from fastapi import APIRouter, Depends, HTTPException
 from typing import List, Dict, Any
 from datetime import datetime, timedelta
 import random
-from ..models import User, DashboardStats, Content, AnalyticsData, PlatformType, ContentStatus
-from ..database import content_crud, analytics_crud
-from ..ai_service import AIContentService
-from .auth import get_current_user
+from models import User, DashboardStats, Content, AnalyticsData, PlatformType, ContentStatus
+from database import content_crud, analytics_crud
+from ai_service import AIContentService
+from routes.auth import get_current_user
 
 router = APIRouter(prefix="/dashboard", tags=["dashboard"])
 
