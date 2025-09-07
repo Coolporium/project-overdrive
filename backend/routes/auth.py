@@ -3,8 +3,8 @@ from typing import Optional
 import jwt
 import os
 from datetime import datetime, timedelta
-from ..models import User, UserCreate, MessageResponse
-from ..database import users_crud
+from models import User, UserCreate, MessageResponse
+from database import users_crud
 
 router = APIRouter(prefix="/auth", tags=["authentication"])
 
