@@ -2,7 +2,7 @@ from motor.motor_asyncio import AsyncIOMotorClient, AsyncIOMotorDatabase
 from typing import Optional, List, Dict, Any
 from datetime import datetime
 import os
-from .models import BaseDocument
+from models import BaseDocument
 
 class Database:
     client: Optional[AsyncIOMotorClient] = None
