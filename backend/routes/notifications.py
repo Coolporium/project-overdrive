@@ -77,23 +77,20 @@ async def get_notifications(
 
 @router.post("/", response_model=Notification)
 async def create_notification(
-    title: str,
-    message: str,
-    notification_type: str = "info",
-    action_url: str = None,
+    notification_data: NotificationCreate,
     current_user: User = Depends(get_current_user)
 ):
     """Create a new notification"""
-    notification_data = {
+    notification_dict = {
         "user_id": current_user.id,
-        "title": title,
-        "message": message,
-        "type": notification_type,
-        "action_url": action_url,
+        "title": notification_data.title,
+        "message": notification_data.message,
+        "type": notification_data.notification_type,
+        "action_url": notification_data.action_url,
         "read": False
     }
     
-    notification = await notifications_crud.create(notification_data)
+    notification = await notifications_crud.create(notification_dict)
     notification_obj = Notification(**notification)
     
     # Send real-time notification via WebSocket
