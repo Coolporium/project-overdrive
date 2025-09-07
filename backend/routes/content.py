@@ -1,10 +1,10 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
 from typing import List, Optional
 from datetime import datetime
-from ..models import User, Content, ContentCreate, ContentUpdate, ContentStatus, ContentType, PlatformType, MessageResponse
-from ..database import content_crud
-from ..ai_service import AIContentService
-from .auth import get_current_user
+from models import User, Content, ContentCreate, ContentUpdate, ContentStatus, ContentType, PlatformType, MessageResponse
+from database import content_crud
+from ai_service import AIContentService
+from routes.auth import get_current_user
 
 router = APIRouter(prefix="/content", tags=["content"])
 
