@@ -1,7 +1,7 @@
 from typing import List, Dict, Any
 import random
 from datetime import datetime, timedelta
-from .models import Content, ContentType, PlatformType
+from models import Content, ContentType, PlatformType
 
 class AIContentService:
     """AI-powered content suggestions and insights"""
