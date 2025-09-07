@@ -2,9 +2,9 @@ from fastapi import APIRouter, Depends, HTTPException, WebSocket, WebSocketDisco
 from typing import List, Dict
 import json
 from datetime import datetime
-from ..models import User, Notification, MessageResponse
-from ..database import notifications_crud
-from .auth import get_current_user
+from models import User, Notification, MessageResponse
+from database import notifications_crud
+from routes.auth import get_current_user
 
 router = APIRouter(prefix="/notifications", tags=["notifications"])
 
