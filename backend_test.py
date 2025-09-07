@@ -79,9 +79,10 @@ class ProjectOverdriveAPITester:
     
     def test_user_registration(self):
         """Test user registration"""
+        import random
         user_data = {
-            "email": "sarah.creator@example.com",
-            "name": "Sarah Creator",
+            "email": f"creator{random.randint(1000,9999)}@example.com",
+            "name": "Content Creator",
             "timezone": "America/New_York"
         }
         
@@ -93,6 +94,7 @@ class ProjectOverdriveAPITester:
                 if "access_token" in auth_data and "user" in auth_data:
                     self.auth_token = auth_data["access_token"]
                     self.user_id = auth_data["user"]["id"]
+                    self.test_email = user_data["email"]  # Store for login test
                     self.log_test("User Registration", True, f"User registered: {auth_data['user']['name']}")
                 else:
                     self.log_test("User Registration", False, "Missing token or user data")
@@ -103,9 +105,12 @@ class ProjectOverdriveAPITester:
     
     def test_user_login(self):
         """Test user login (simplified login)"""
+        if not hasattr(self, 'test_email'):
+            self.test_email = "creator1234@example.com"
+            
         login_params = {
-            "email": "sarah.creator@example.com",
-            "name": "Sarah Creator"
+            "email": self.test_email,
+            "name": "Content Creator"
         }
         
         success, data, status_code = self.make_request("POST", "/auth/login", params=login_params)
