@@ -103,12 +103,12 @@ class ProjectOverdriveAPITester:
     
     def test_user_login(self):
         """Test user login (simplified login)"""
-        login_data = {
+        login_params = {
             "email": "sarah.creator@example.com",
             "name": "Sarah Creator"
         }
         
-        success, data, status_code = self.make_request("POST", "/auth/login", login_data)
+        success, data, status_code = self.make_request("POST", "/auth/login", params=login_params)
         
         if success and status_code == 200:
             if data.get("success") and "data" in data:
