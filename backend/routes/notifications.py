@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, WebSocket, WebSocketDisconnect
-from typing import List, Dict
+from typing import List, Dict, Optional
+from pydantic import BaseModel
 import json
 from datetime import datetime
 from models import User, Notification, MessageResponse
@@ -7,6 +8,12 @@ from database import notifications_crud
 from routes.auth import get_current_user
 
 router = APIRouter(prefix="/notifications", tags=["notifications"])
+
+class NotificationCreate(BaseModel):
+    title: str
+    message: str
+    notification_type: str = "info"
+    action_url: Optional[str] = None
 
 # WebSocket connection manager
 class ConnectionManager:
