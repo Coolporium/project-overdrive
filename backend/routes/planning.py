@@ -1,9 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException
 from typing import List, Optional
 from datetime import datetime, timedelta
-from ..models import User, PlanningItem, PlanningItemCreate, MessageResponse
-from ..database import planning_crud
-from .auth import get_current_user
+from models import User, PlanningItem, PlanningItemCreate, MessageResponse
+from database import planning_crud
+from routes.auth import get_current_user
 
 router = APIRouter(prefix="/planning", tags=["planning"])
 
