@@ -1,51 +1,179 @@
-import { useEffect } from "react";
-import "./App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import React from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider, useAuth } from './contexts/AuthContext';
+import { AppProvider } from './contexts/AppContext';
+import Layout from './components/Layout/Layout';
+import AuthPage from './pages/AuthPage';
+import Dashboard from './pages/Dashboard';
+import LoadingSpinner from './components/UI/LoadingSpinner';
+import './App.css';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+// Protected Route Component
+const ProtectedRoute = ({ children }) => {
+  const { isAuthenticated, isLoading } = useAuth();
+  
+  if (isLoading) {
+    return (
+      <div className="h-screen flex items-center justify-center bg-slate-900">
+        <div className="text-center">
+          <LoadingSpinner size="large" />
+          <p className="text-slate-400 mt-4">Loading Project Overdrive...</p>
+        </div>
+      </div>
+    );
+  }
+  
+  return isAuthenticated ? children : <Navigate to="/auth" replace />;
+};
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+// Public Route Component (redirect if authenticated)
+const PublicRoute = ({ children }) => {
+  const { isAuthenticated, isLoading } = useAuth();
+  
+  if (isLoading) {
+    return (
+      <div className="h-screen flex items-center justify-center bg-slate-900">
+        <div className="text-center">
+          <LoadingSpinner size="large" />
+          <p className="text-slate-400 mt-4">Loading Project Overdrive...</p>
+        </div>
+      </div>
+    );
+  }
+  
+  return isAuthenticated ? <Navigate to="/" replace /> : children;
+};
 
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
+// Main App Routes
+const AppRoutes = () => {
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
+    <Routes>
+      {/* Public routes */}
+      <Route 
+        path="/auth" 
+        element={
+          <PublicRoute>
+            <AuthPage />
+          </PublicRoute>
+        } 
+      />
+      
+      {/* Protected routes */}
+      <Route
+        path="/*"
+        element={
+          <ProtectedRoute>
+            <Layout>
+              <Routes>
+                <Route index element={<Dashboard />} />
+                <Route path="/dashboard" element={<Dashboard />} />
+                
+                {/* Placeholder routes for future pages */}
+                <Route 
+                  path="/content" 
+                  element={
+                    <div className="text-center py-20">
+                      <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-4">
+                        🎬 Content Hub Coming Soon!
+                      </h2>
+                      <p className="text-slate-600 dark:text-slate-400">
+                        Advanced content management features are being crafted...
+                      </p>
+                    </div>
+                  } 
+                />
+                
+                <Route 
+                  path="/analytics" 
+                  element={
+                    <div className="text-center py-20">
+                      <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-4">
+                        📊 Analytics Dashboard Coming Soon!
+                      </h2>
+                      <p className="text-slate-600 dark:text-slate-400">
+                        Advanced analytics and insights are being developed...
+                      </p>
+                    </div>
+                  } 
+                />
+                
+                <Route 
+                  path="/ai-studio" 
+                  element={
+                    <div className="text-center py-20">
+                      <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-4">
+                        🧠 AI Studio Coming Soon!
+                      </h2>
+                      <p className="text-slate-600 dark:text-slate-400">
+                        AI-powered content generation and optimization tools are in development...
+                      </p>
+                    </div>
+                  } 
+                />
+                
+                <Route 
+                  path="/planning" 
+                  element={
+                    <div className="text-center py-20">
+                      <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-4">
+                        🎯 Planning Suite Coming Soon!
+                      </h2>
+                      <p className="text-slate-600 dark:text-slate-400">
+                        Advanced planning and scheduling tools are being built...
+                      </p>
+                    </div>
+                  } 
+                />
+                
+                <Route 
+                  path="/calendar" 
+                  element={
+                    <div className="text-center py-20">
+                      <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-4">
+                        📅 Calendar View Coming Soon!
+                      </h2>
+                      <p className="text-slate-600 dark:text-slate-400">
+                        Interactive calendar with drag-and-drop scheduling is coming...
+                      </p>
+                    </div>
+                  } 
+                />
+                
+                <Route 
+                  path="/settings" 
+                  element={
+                    <div className="text-center py-20">
+                      <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-4">
+                        ⚙️ Settings Panel Coming Soon!
+                      </h2>
+                      <p className="text-slate-600 dark:text-slate-400">
+                        Customization and preference settings are being developed...
+                      </p>
+                    </div>
+                  } 
+                />
+                
+                {/* Fallback route */}
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </Layout>
+          </ProtectedRoute>
+        }
+      />
+    </Routes>
   );
 };
 
+// Main App Component
 function App() {
   return (
     <div className="App">
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
+        <AuthProvider>
+          <AppProvider>
+            <AppRoutes />
+          </AppProvider>
+        </AuthProvider>
       </BrowserRouter>
     </div>
   );
